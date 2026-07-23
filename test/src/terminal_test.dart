@@ -86,6 +86,41 @@ void main() {
     });
   });
 
+  group('Terminal.hyperlinkAt', () {
+    test('resolves the URI for a cell inside a link span', () {
+      final terminal = Terminal();
+      terminal.write('before ');
+      terminal.write('\x1b]8;;https://example.com\x1b\\link\x1b]8;;\x1b\\');
+      terminal.write(' after');
+
+      const expectedUri = 'https://example.com';
+      expect(terminal.hyperlinkAt(CellOffset(7, 0)), equals(expectedUri));
+      expect(terminal.hyperlinkAt(CellOffset(10, 0)), equals(expectedUri));
+    });
+
+    test('returns null for a cell before any link', () {
+      final terminal = Terminal();
+      terminal.write('before ');
+      terminal.write('\x1b]8;;https://example.com\x1b\\link\x1b]8;;\x1b\\');
+
+      expect(terminal.hyperlinkAt(CellOffset(3, 0)), isNull);
+    });
+
+    test('returns null for a cell after the link has closed', () {
+      final terminal = Terminal();
+      terminal.write('\x1b]8;;https://example.com\x1b\\link\x1b]8;;\x1b\\');
+      terminal.write(' after');
+
+      expect(terminal.hyperlinkAt(CellOffset(4, 0)), isNull);
+    });
+
+    test('returns null for an out-of-range row', () {
+      final terminal = Terminal();
+
+      expect(terminal.hyperlinkAt(CellOffset(0, 999)), isNull);
+    });
+  });
+
   group('Terminal.mouseInput', () {
     test('applys to the main buffer', () {
       final terminal = Terminal(

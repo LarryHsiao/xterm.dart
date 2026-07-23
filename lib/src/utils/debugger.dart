@@ -589,6 +589,16 @@ class _TerminalDebuggerHandler implements EscapeHandler {
   }
 
   @override
+  void openHyperlink(String uri) {
+    onCommand('openHyperlink($uri)');
+  }
+
+  @override
+  void closeHyperlink() {
+    onCommand('closeHyperlink');
+  }
+
+  @override
   void unknownOSC(String code, List<String> args) {
     onCommand('unknownOSC($code, $args)', error: true);
   }

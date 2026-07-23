@@ -192,7 +192,7 @@ class TerminalPainter {
         color: color,
         bold: cellFlags & CellFlags.bold != 0,
         italic: cellFlags & CellFlags.italic != 0,
-        underline: cellFlags & CellFlags.underline != 0,
+        underline: cellFlags & (CellFlags.underline | CellFlags.hyperlink) != 0,
       );
 
       // Flutter does not draw an underline below a space which is not between
@@ -202,7 +202,8 @@ class TerminalPainter {
       // the CodePoint 0xA0. This is a non breaking space and a underline can be
       // drawn below it.
       var char = String.fromCharCode(charCode);
-      if (cellFlags & CellFlags.underline != 0 && charCode == 0x20) {
+      if (cellFlags & (CellFlags.underline | CellFlags.hyperlink) != 0 &&
+          charCode == 0x20) {
         char = String.fromCharCode(0xA0);
       }
 

@@ -42,5 +42,24 @@ void main() {
       parser.write('\x1b[;1m');
       verify(parser.handler.setCursorBold());
     });
+
+    test('parses OSC 8 with a URI as an open hyperlink', () {
+      final parser = EscapeParser(MockEscapeHandler());
+      parser.write('\x1b]8;;https://example.com\x1b\\');
+      verify(parser.handler.openHyperlink('https://example.com'));
+      verifyNever(parser.handler.closeHyperlink());
+    });
+
+    test('parses OSC 8 with an empty URI as a close hyperlink', () {
+      final parser = EscapeParser(MockEscapeHandler());
+      parser.write('\x1b]8;;\x1b\\');
+      verify(parser.handler.closeHyperlink());
+    });
+
+    test('parses OSC 8 terminated with BEL', () {
+      final parser = EscapeParser(MockEscapeHandler());
+      parser.write('\x1b]8;;https://example.com\x07');
+      verify(parser.handler.openHyperlink('https://example.com'));
+    });
   });
 }

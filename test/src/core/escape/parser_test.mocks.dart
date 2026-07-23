@@ -860,6 +860,22 @@ class MockEscapeHandler extends _i1.Mock implements _i2.EscapeHandler {
         returnValueForMissingStub: null,
       );
   @override
+  void openHyperlink(String? uri) => super.noSuchMethod(
+        Invocation.method(
+          #openHyperlink,
+          [uri],
+        ),
+        returnValueForMissingStub: null,
+      );
+  @override
+  void closeHyperlink() => super.noSuchMethod(
+        Invocation.method(
+          #closeHyperlink,
+          [],
+        ),
+        returnValueForMissingStub: null,
+      );
+  @override
   void unknownOSC(String? code, List<String>? args) => super.noSuchMethod(
         Invocation.method(
           #unknownOSC,

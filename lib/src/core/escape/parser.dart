@@ -1088,6 +1088,14 @@ class EscapeParser {
         case '2':
           handler.setTitle(pt);
           return true;
+        case '8':
+          final uri = _osc.length >= 3 ? _osc[2] : '';
+          if (uri.isEmpty) {
+            handler.closeHyperlink();
+          } else {
+            handler.openHyperlink(uri);
+          }
+          return true;
       }
     }
 

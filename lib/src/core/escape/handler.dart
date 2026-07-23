@@ -211,5 +211,9 @@ abstract class EscapeHandler {
 
   void setIconName(String name);
 
+  void openHyperlink(String uri);
+
+  void closeHyperlink();
+
   void unknownOSC(String code, List<String> args);
 }

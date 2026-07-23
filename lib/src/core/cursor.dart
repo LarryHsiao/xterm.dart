@@ -7,7 +7,14 @@ class CursorStyle {
 
   int attrs;
 
-  CursorStyle({this.foreground = 0, this.background = 0, this.attrs = 0});
+  int linkId;
+
+  CursorStyle({
+    this.foreground = 0,
+    this.background = 0,
+    this.attrs = 0,
+    this.linkId = 0,
+  });
 
   static final empty = CursorStyle();
 
@@ -73,6 +80,16 @@ class CursorStyle {
 
   void unsetStrikethrough() {
     attrs &= ~CellAttr.strikethrough;
+  }
+
+  void openHyperlink(int id) {
+    linkId = id;
+    attrs |= CellAttr.hyperlink;
+  }
+
+  void closeHyperlink() {
+    linkId = 0;
+    attrs &= ~CellAttr.hyperlink;
   }
 
   bool get isBold => (attrs & CellAttr.bold) != 0;

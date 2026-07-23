@@ -899,6 +899,36 @@ class Terminal with Observable implements TerminalState, EscapeHandler {
     onIconChange?.call(name);
   }
 
+  final _hyperlinks = <int, String>{};
+
+  var _nextHyperlinkId = 1;
+
+  @override
+  void openHyperlink(String uri) {
+    final id = _nextHyperlinkId++;
+    _hyperlinks[id] = uri;
+    cursor.openHyperlink(id);
+  }
+
+  @override
+  void closeHyperlink() {
+    cursor.closeHyperlink();
+  }
+
+  /// Returns the URI of the hyperlink at [offset], or null if the cell at
+  /// [offset] is not part of a hyperlink.
+  ///
+  /// [_hyperlinks] grows for the terminal's lifetime; entries for scrolled-off
+  /// lines are never evicted. This is intentional: at realistic link volumes
+  /// this is a few KB even over a long session, not worth an eviction scheme.
+  String? hyperlinkAt(CellOffset offset) {
+    if (offset.y < 0 || offset.y >= buffer.lines.length) return null;
+    final line = buffer.lines[offset.y];
+    final id = line.getLinkId(offset.x);
+    if (id == 0) return null;
+    return _hyperlinks[id];
+  }
+
   @override
   void unknownOSC(String ps, List<String> pt) {
     onPrivateOSC?.call(ps, pt);

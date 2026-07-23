@@ -6,6 +6,7 @@ class CellData {
     required this.background,
     required this.flags,
     required this.content,
+    this.linkId = 0,
   });
 
   factory CellData.empty() {
@@ -24,6 +25,8 @@ class CellData {
   int flags;
 
   int content;
+
+  int linkId;
 
   int getHash() {
     return hashValues(foreground, background, flags, content);
@@ -44,6 +47,7 @@ abstract class CellAttr {
   static const inverse = 1 << 5;
   static const invisible = 1 << 6;
   static const strikethrough = 1 << 7;
+  static const hyperlink = 1 << 8;
 }
 
 abstract class CellColor {
