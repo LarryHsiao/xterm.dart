@@ -551,7 +551,9 @@ class Terminal with Observable implements TerminalState, EscapeHandler {
 
   @override
   void sendCursorPosition() {
-    onOutput?.call(_emitter.cursorPosition(_buffer.cursorX, _buffer.cursorY));
+    final top = _originMode ? _buffer.marginTop : 0;
+    final row = max(_buffer.cursorY - top, 0);
+    onOutput?.call(_emitter.cursorPosition(_buffer.cursorX, row));
   }
 
   @override
